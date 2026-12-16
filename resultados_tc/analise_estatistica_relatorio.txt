@@ -1,0 +1,31 @@
+== Estatística descritiva (série horária limpa, 01/10/2024 a 01/10/2026) ==
+| Variável | N | Média | Desvio-padrão | Mín. | Q1 | Mediana | Q3 | Máx. |
+|---|---|---|---|---|---|---|---|---|
+| Chuva (mm/h) | 17.435 | 0,22 | 1,36 | 0,00 | 0,00 | 0,00 | 0,00 | 38,40 |
+| Chuva, só horas com chuva (mm/h) | 1.532 | 2,55 | 3,88 | 0,20 | 0,40 | 1,20 | 3,20 | 38,40 |
+| Temperatura (°C) | 17.482 | 20,34 | 6,34 | -0,09 | 15,93 | 20,48 | 24,53 | 39,01 |
+| Pressão (hPa) | 17.473 | 1009,80 | 5,78 | 987,61 | 1005,77 | 1009,34 | 1013,40 | 1029,83 |
+| Velocidade do vento (km/h) | 17.462 | 4,73 | 3,33 | 0,00 | 2,08 | 4,42 | 6,95 | 23,15 |
+| Radiação solar (W/m²) | 17.459 | 177,66 | 274,96 | 0,00 | 0,00 | 5,23 | 261,27 | 1127,18 |
+| Umidade relativa (%) * | 17.482 | 84,60 | 18,47 | 25,77 | 71,24 | 93,81 | 99,90 | 99,90 |
+* excluída do modelo por indícios de perda de calibração. Direção do vento é variável circular e não entra na tabela.
+Horas com chuva: 1532 de 17435 (8.8%); total 3905.2 mm
+
+== Viés no teste (previsto - observado; negativo = subestima). Média observada = 0,2966 mm/h ==
+Previsão zero                   -0.2966   chuva:            -2.1541
+Persistência                    -0.0000   chuva:            -0.2269
+Média do treino                 -0.0760   chuva:            -1.9335
+Regressão linear                +0.0971   chuva:            -0.7760
+MLP (base)              0.0808 ± 0.0254   chuva:   -0.5925 ± 0.0455
+MLP sem radiação        0.0476 ± 0.0237   chuva:   -0.6186 ± 0.0730
+MLP log(1+y)           -0.0650 ± 0.0203   chuva:   -0.9694 ± 0.1170
+
+== MLP (base) x regressão linear, teste (n=2215 horas) ==
+dif_RMSE < 0 significa MLP melhor. IC95 por bootstrap em blocos de 24 h.
+              modelo  RMSE_MLP  RMSE_linear  dif_RMSE  p_Wilcoxon_erro_absoluto  p_Wilcoxon_erro_quadratico     DM    p_DM  p_DM_HAC24  IC95_dif_RMSE_inf  IC95_dif_RMSE_sup
+           semente 0     1.084          1.1  -0.01548                 1.688e-40                    1.81e-32 -2.398 0.01648     0.01789           -0.02768          -0.004698
+           semente 1     1.082          1.1  -0.01772                 1.133e-54                   2.163e-46 -1.468   0.142     0.09489           -0.03676           0.003632
+           semente 2     1.091          1.1  -0.00847                 0.0002082                      0.3659 -1.224  0.2209      0.1873           -0.02013           0.003482
+           semente 3     1.085          1.1  -0.01484                 4.722e-78                    9.35e-70 -1.397  0.1624      0.0834           -0.03407           0.001673
+           semente 4     1.083          1.1  -0.01726                 1.364e-26                   4.204e-16 -1.658 0.09728     0.05114           -0.03295         -0.0009501
+média das 5 sementes      1.08          1.1  -0.02008                 8.584e-50                   4.272e-46 -2.361 0.01821    0.007965           -0.03426          -0.006753
