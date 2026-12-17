@@ -9,7 +9,7 @@ AUTOR = "Lucas Souza da Silva"
 CURSO = "Ciência da Computação, Universidade de Santa Cruz do Sul (UNISC)"
 ORIENTADOR = "Prof. Dr. Leonel Pablo Carvalho Tedesco"
 ANO = 2026
-REPOSITORIO = "https://github.com/golitos/scripts-inspecoes"
+REPOSITORIO = "https://github.com/golitos/previsao-chuva-vales"
 VERSAO = "tc-2026-final"
 
 # Classes ILUSTRATIVAS de intensidade da chuva, em mm por hora.
