@@ -66,6 +66,13 @@ pip install -r requirements.txt
 streamlit run painel/app.py
 ```
 
+Os resultados que o painel lê ficam copiados em `painel/dados/` (arquivos pequenos, versionados),
+porque os `.npz` originais de `mlp_saida/` e `preprocessamento_saida/` não vão para o GitHub. Se
+os experimentos forem refeitos, atualize as cópias com `python painel/preparar_dados.py`.
+
+Para publicar na nuvem (Streamlit Community Cloud), aponte para `painel/app.py`; as dependências
+estão em `painel/requirements.txt`, sem o PyTorch, que o painel não usa.
+
 > **Previsão experimental de um trabalho acadêmico. Não usar como alerta.** É uma demonstração
 > local, sem dados ao vivo.
 

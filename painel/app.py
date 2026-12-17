@@ -14,7 +14,8 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # permite importar os módulos de painel/
 from dados import (MODELOS, N_SEMENTES, carregar_curvas, carregar_previsoes,
                    carregar_tabela_comparacao, conferir_referencias)
-from textos import AVISO, CLASSES_CHUVA, classe_chuva, descricao_classes, num, pct
+from textos import (ANO, AUTOR, AVISO, CLASSES_CHUVA, CURSO, ORIENTADOR, REPOSITORIO, TITULO_TC,
+                    VERSAO, classe_chuva, descricao_classes, num, pct)
 
 st.set_page_config(page_title="Previsão de chuva – TC", layout="wide")
 
@@ -36,6 +37,7 @@ if not all(ok for *_, ok in conferencia):
 TELAS = ["Início", "Replay da chuva", "Quanto dá para confiar", "Desempenho"]
 tela = st.sidebar.radio("Navegação", TELAS)
 st.sidebar.caption(AVISO)
+st.sidebar.caption(f"{AUTOR} · {CURSO.split(',')[0]} · {ANO}")
 with st.sidebar.expander("Conferência dos dados"):
     for desc, calc, esperado, ok in conferencia:
         calc_txt = num(calc, 4) if isinstance(calc, float) else calc
@@ -85,6 +87,16 @@ if tela == "Início":
         "- **Quanto dá para confiar**: frases curtas sobre onde a previsão acerta e onde erra.\n"
         "- **Desempenho**: a tabela de comparação entre os modelos e as curvas de aprendizado.\n\n"
         "Use o menu à esquerda para trocar de tela."
+    )
+    st.subheader("Sobre este painel")
+    st.markdown(
+        f"Demonstração do trabalho de conclusão de curso **{TITULO_TC}**.\n\n"
+        f"- **Autor:** {AUTOR} ({CURSO}, {ANO})\n"
+        f"- **Orientador:** {ORIENTADOR}\n"
+        "- **Dados:** estação UNISC da Plataforma +Vales; o painel só mostra resultados já "
+        "calculados do período de teste, não faz previsões novas nem usa dados ao vivo.\n"
+        f"- **Código e resultados:** [{REPOSITORIO.removeprefix('https://')}]({REPOSITORIO}) "
+        f"(versão `{VERSAO}`)"
     )
 
 # ---------------------------------------------------------------------------
@@ -226,6 +238,12 @@ elif tela == "Desempenho":
     })
     st.dataframe(exibir, hide_index=True, width="stretch")
     st.caption("Para as MLPs, o valor é a média de 5 sementes ± desvio padrão.")
+    st.info(
+        "**Atenção ao ganho da rede neural:** a MLP teve o menor RMSE e o maior R², mas a "
+        "vantagem sobre a regressão linear é pequena (cerca de 1,3% no RMSE). No texto do "
+        "trabalho (Seção 4.7), o teste estatístico mostrou que esse ganho não é consistente "
+        "entre as sementes e não é comprovado nas horas com chuva."
+    )
 
     zero = tab.set_index("modelo").loc["Previsão zero"]
     st.subheader("Como ler a tabela")

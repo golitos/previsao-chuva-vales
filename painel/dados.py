@@ -1,4 +1,6 @@
-"""Leitura dos resultados já salvos. O painel NÃO treina nem executa modelos."""
+"""Leitura dos resultados já salvos em painel/dados/. O painel NÃO treina nem executa modelos.
+
+A pasta painel/dados/ é gerada por painel/preparar_dados.py (cópias dos resultados do TC)."""
 from pathlib import Path
 
 import numpy as np
@@ -7,14 +9,14 @@ import streamlit as st
 
 from textos import REFERENCIAS, REF_HORAS_CHUVA, REF_HORAS_TOTAL, TOLERANCIA
 
-# Pasta raiz do projeto (uma acima de painel/)
-RAIZ = Path(__file__).resolve().parent.parent
+# Pasta com os resultados que o painel usa (cópias pequenas, versionadas no GitHub)
+DADOS = Path(__file__).resolve().parent / "dados"
 
 # Nome que aparece na tela -> arquivo de previsões
 MODELOS = {
-    "MLP base": "mlp_saida/previsoes_base.npz",
-    "MLP sem radiação": "mlp_saida/previsoes_sem_radiacao.npz",
-    "MLP log(1+y)": "mlp_saida/previsoes_log1p.npz",
+    "MLP base": "previsoes_base.npz",
+    "MLP sem radiação": "previsoes_sem_radiacao.npz",
+    "MLP log(1+y)": "previsoes_log1p.npz",
 }
 N_SEMENTES = 5
 
@@ -22,14 +24,14 @@ N_SEMENTES = 5
 @st.cache_data
 def carregar_persistencia():
     """Chuva da hora anterior (persistência), alinhada com o teste."""
-    c = np.load(RAIZ / "preprocessamento_saida/conjuntos.npz", allow_pickle=True)
+    c = np.load(DADOS / "persistencia_teste.npz", allow_pickle=True)
     return pd.Series(c["persist_teste"], index=pd.to_datetime(c["datas_teste"].astype(str)))
 
 
 @st.cache_data
 def carregar_previsoes(nome_modelo):
     """Tabela horária: observado, previsões de cada semente, média, mín., máx. e persistência."""
-    d = np.load(RAIZ / MODELOS[nome_modelo], allow_pickle=True)
+    d = np.load(DADOS / MODELOS[nome_modelo], allow_pickle=True)
     df = pd.DataFrame({"data": pd.to_datetime(d["datas_teste"].astype(str)),
                        "observado": d["y_teste"]})
     sementes = [f"prev_semente_{i}" for i in range(N_SEMENTES)]
@@ -47,12 +49,12 @@ def carregar_previsoes(nome_modelo):
 
 @st.cache_data
 def carregar_tabela_comparacao():
-    return pd.read_csv(RAIZ / "resultados_tc/tabela_comparacao_teste.csv", encoding="utf-8-sig")
+    return pd.read_csv(DADOS / "tabela_comparacao_teste.csv", encoding="utf-8-sig")
 
 
 @st.cache_data
 def carregar_curvas():
-    return pd.read_csv(RAIZ / "mlp_saida/curvas_base.csv", encoding="utf-8-sig")
+    return pd.read_csv(DADOS / "curvas_base.csv", encoding="utf-8-sig")
 
 
 def rmse(a, b):

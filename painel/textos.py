@@ -2,6 +2,16 @@
 
 AVISO = "Previsão experimental de um trabalho acadêmico. Não usar como alerta."
 
+# Identificação do trabalho (mostrada na tela inicial)
+TITULO_TC = ("Aplicação de redes neurais artificiais para previsão pluviométrica com dados da "
+             "Plataforma +Vales")
+AUTOR = "Lucas Souza da Silva"
+CURSO = "Ciência da Computação, Universidade de Santa Cruz do Sul (UNISC)"
+ORIENTADOR = "Prof. Dr. Leonel Pablo Carvalho Tedesco"
+ANO = 2026
+REPOSITORIO = "https://github.com/golitos/scripts-inspecoes"
+VERSAO = "tc-2026-final"
+
 # Classes ILUSTRATIVAS de intensidade da chuva, em mm por hora.
 # Cada tupla: (nome, limite inferior incluído). A classe vale até o limite da próxima.
 CLASSES_CHUVA = [
